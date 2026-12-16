@@ -106,22 +106,34 @@ kernels, and the theorem uses exactly `propext`, `Classical.choice` and `Quot.so
 ## What is new
 
 A literature search on 2026-12-16 (arXiv, MathOverflow, GitHub issues, code and repositories,
-Zenodo, Palomar, Left to Solve, erdosproblems.com) found neither the block constant
-$\tfrac32 (C/3)^{1/3}$ for general $C$ nor a lower bound of this form on the degree of every point.
-Known and related:
+Zenodo preprints read in full, Palomar, Left to Solve, erdosproblems.com) gave the following picture.
 
-- some block size occurs at least $(3 - o(1))\sqrt n$ times, and every block has $O(\sqrt n)$
-  points ([1337isnot1337/solved-conjectures#780](https://github.com/1337isnot1337/solved-conjectures/issues/780),
-  2026-11-26, unrefereed). At $C = 3$ the bound $\tfrac32\sqrt n$ follows in a few lines from its
-  `profiles.md`, which does not state it,
-- weaker block bounds of the form $c\,C^{1/3}\sqrt n$, with $c \approx 1.587$ in Kawane's Lean
-  development ([doi:10.5281/zenodo.25137750](https://doi.org/10.5281/zenodo.25137750),
-  [mrsoarer-rgb/erdos-734](https://github.com/mrsoarer-rgb/erdos-734)) and $c = 8$ in
-  [BhavJain07/open-problems-results](https://github.com/BhavJain07/open-problems-results/blob/main/results/erdos-734/WRITEUP.md),
-- upper bounds of order $n^{3/4}$ on point degrees (#780, Kawane), and a degree lower bound of
-  order $\sqrt n/C$ for points off one largest block that is implicit in BhavJain07's Prop. A.
+- **Part (1), the block constant $\tfrac32 (C/3)^{1/3}$**, is not stated anywhere, but it follows
+  from two inequalities in A. Agustin's preprint
+  ([doi:10.5281/zenodo.25118116](https://doi.org/10.5281/zenodo.25118116), 2026-12-12, §2–3),
+  which uses them for a different purpose. Credit for the constant belongs there. What this
+  repository adds for part (1) is a short self-contained proof and its first Lean verification.
+- **Part (2), the pointwise degree bound $((3/C)^{1/3} - \varepsilon)\sqrt n$ for every point**,
+  was found nowhere. Part (1) together with the standard bound $r_x \ge (n-1)/(K-1)$ (K the largest
+  block size, as in B. L. Koch's preprint,
+  [doi:10.5281/zenodo.25134586](https://doi.org/10.5281/zenodo.25134586)) gives only
+  $\tfrac23 (3/C)^{1/3}\sqrt n$, so the constant here is a factor $3/2$ stronger.
 
-The results are elementary and may be folklore. Corrections and earlier references are welcome.
+Other related public work:
+
+- [1337isnot1337/solved-conjectures#780](https://github.com/1337isnot1337/solved-conjectures/issues/780)
+  (2026-11-26, unrefereed): some block size occurs at least $(3 - o(1))\sqrt n$ times, every block
+  has $O(\sqrt n)$ points, and degrees are $O(n^{3/4})$. At $C = 3$ the bound $\tfrac32\sqrt n$
+  follows in a few lines from its `profiles.md`, which does not state it.
+- R. R. Kawane ([doi:10.5281/zenodo.25137750](https://doi.org/10.5281/zenodo.25137750), Lean code
+  in [mrsoarer-rgb/erdos-734](https://github.com/mrsoarer-rgb/erdos-734)): a block bound of about
+  $(4C)^{1/3}\sqrt n \approx 1.587\, C^{1/3}\sqrt n$ and a degree upper bound.
+- [BhavJain07/open-problems-results](https://github.com/BhavJain07/open-problems-results/blob/main/results/erdos-734/WRITEUP.md)
+  (2026-12-03): a block bound $8C^{1/3}\sqrt n$, and degree at least the largest block size for
+  points off a largest block, which implies a degree bound $\sqrt n/C$ for those points.
+
+Both results here are elementary and may be folklore. Earlier references and corrections are
+welcome.
 
 ## Provenance and AI use
 

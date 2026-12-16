@@ -1,0 +1,261 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Necessary conditions for Erdős–Purdy designs (Erdős Problem 734)"
+  description: >-
+    Erdős Problem 734 (the Erdős–Purdy problem) asks whether, for all large n,
+    some non-trivial pairwise balanced design on n points has every block size
+    occurring O(√n) times. The question is open. This formalization proves
+    necessary conditions for such designs. Fix C > 0 and ε > 0. For all large
+    n, in every non-trivial pairwise balanced design on n points in which every
+    block size occurs at most C√n times, every block has at most
+    ((3/2)(C/3)^{1/3} + ε)√n points and every point lies on at least
+    ((3/C)^{1/3} − ε)√n blocks. At C = 3 the bounds are (3/2)√n and √n. The
+    proof is elementary. For one block L, the blocks meeting L are counted by
+    flags (each point off L lies on at least |L| of them) and by ordered pairs
+    of points off L, and a knapsack inequality over block sizes bounds the
+    mismatch. This gives (T − 1)|L|(n − |L|) ≤ u² − u + C√n·T³/6 with
+    u = n − |L| for every integer T ≥ 1, used at T = 3 and at
+    T = ⌊(3/C)^{1/3}√n⌋. For degrees, a block missing a point x has at most as
+    many points as x has blocks, and counting ordered pairs block by block
+    gives n² − n ≤ C√n·r³/3 + r·B², where r is the degree of x and B bounds
+    all block sizes.
+  authors:
+    - "Tuna Ovul"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Tuna Ovul"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05B05", "05B25"]
+
+sources:
+  - title: "Necessary conditions for Erdős–Purdy designs: largest block and minimum point degree"
+    type: original-proof
+    relationship: other
+    note: >-
+      The two bounds were first derived by an AI agent (Claude Fable 5.2) in a
+      research swarm on Erdős Problem 734 on 2026-12-15, by a global flag
+      knapsack, and were checked numerically on all labelled non-trivial
+      linear spaces with n ≤ 8 and on several families. The Lean proof here
+      was written independently and uses a shorter local inequality. A
+      literature search on 2026-12-16 (arXiv, MathOverflow, GitHub issues,
+      code and repositories, Zenodo, Palomar, Left to Solve, erdosproblems.com)
+      found neither the constant (3/2)(C/3)^{1/3} for general C nor any lower
+      bound of this form on the degree of every point. Weaker forms of the
+      block bound are public (see the background sources). The results are
+      elementary and may be folklore. Three Zenodo preprints of 2026-12-12 on
+      the problem were read only through their abstracts and, for one, its
+      Lean code.
+    author_endorsement: n/a
+  - title: "Erdős Problem #734"
+    authors:
+      - "Thomas F. Bloom"
+    contributors:
+      - name: "Paul Erdős"
+        role: "problem-proposer"
+    id: "https://www.erdosproblems.com/734"
+    type: "web discussion"
+    location: "https://www.erdosproblems.com/734"
+    relationship: background
+    note: >-
+      The open question. This formalization does not answer it. It proves
+      necessary conditions that any positive answer must satisfy.
+    author_endorsement: not-contacted
+  - title: "Some combinatorial problems in the plane"
+    authors:
+      - "P. Erdős"
+      - "G. Purdy"
+    type: paper
+    location: "Journal of Combinatorial Theory, Series A 25 (1978), 205-210"
+    relationship: background
+    note: >-
+      Introduces the question of how often line sizes must repeat in a linear
+      space, the origin of Erdős Problem 734.
+    author_endorsement: not-contacted
+  - title: "Erdős problems on irregularities of line sizes and point degrees"
+    authors:
+      - "A. Gyárfás"
+    type: paper
+    location: "Paul Erdős and his Mathematics II, Bolyai Society Mathematical Studies 11 (2002), 367-373"
+    relationship: background
+    note: >-
+      Survey of the problem (Conjecture 1) with the lower bound f_2(n) > √n/2
+      (Corollary 2). It contains no bound on the largest block or on point
+      degrees under the multiplicity hypothesis.
+    author_endorsement: not-contacted
+  - title: "Erdős–Purdy conjecture (issue #780) and results/erdos-block-size-multiplicity/profiles.md"
+    type: "web post"
+    location: "https://github.com/1337isnot1337/solved-conjectures/issues/780"
+    relationship: background
+    note: >-
+      Unrefereed public work from 2026-11-26. It proves that some block size
+      occurs at least (3 − o(1))√n times, so C ≥ 3 is necessary, that every
+      block has O(√n) points (k ≤ 2I/n, where I is the number of incidences),
+      and an upper bound of order n^{3/4} on point degrees. At C = 3 the block
+      bound (3/2)√n follows from its first-moment limit in a few lines, but it
+      is not stated there.
+    author_endorsement: not-contacted
+  - title: "Erdős Problem #734: Sharp Power-Law Lower Bounds, Refutation of the 1985 √r Conjecture, and Universal Subset Rigidity in Pairwise Balanced Designs"
+    authors:
+      - "Reid Ryo Kawane"
+    type: preprint
+    id: "https://doi.org/10.5281/zenodo.25137750"
+    location: "Zenodo, 2026-12-12"
+    relationship: background
+    note: >-
+      Proves, with Lean code, a³(n − a) < 4(n − 1)²M for a block of size a
+      when every size occurs at most M times, which gives a block bound of
+      about (4C)^{1/3}√n ≈ 1.587·C^{1/3}√n, weaker than the constant here. It
+      has an upper bound on point degrees and no lower bound.
+    author_endorsement: not-contacted
+  - title: "results/erdos-734/WRITEUP.md (Prop. A)"
+    type: "web post"
+    location: "https://github.com/BhavJain07/open-problems-results/blob/main/results/erdos-734/WRITEUP.md"
+    relationship: background
+    note: >-
+      Unrefereed, 2026-12-03. Gives a largest-block bound 8C^{1/3}√n and shows
+      that every point off a largest block has degree at least the largest
+      block size. Combined with its count of distinct block sizes this
+      implies degree at least √n/C for those points, a weaker and partial
+      form of the degree bound here. The combination is not written there.
+    author_endorsement: not-contacted
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/54914c8e4fcb429392af49d784274db329ae9feb/FormalConjectures/ErdosProblems/734.lean"
+    relationship: builds-on
+    note: >-
+      The hypotheses (a pairwise balanced design, no block equal to the whole
+      point set, every block size at most C√n times, for all large n) are
+      those of Erdos734.erdos_734 in this file. The definition
+      Finset.IsPairwiseBalancedDesign is copied verbatim from
+      FormalConjecturesForMathlib/Combinatorics/Hypergraph/Finite.lean at the
+      same commit into Erdos734PurdyNecessary/Statement.lean, and
+      Challenge.lean restates it in the same source form. Comparator checks
+      that the copies are the same terms. The file states only the open
+      question, with no variants.
+  - id: "https://github.com/mrsoarer-rgb/erdos-734"
+    relationship: other
+    note: >-
+      Kawane's Lean development (without Mathlib) for Erdős Problem 734. Its
+      theorem max_block_bound_gamma0 is a weaker block bound with constant
+      about (4C)^{1/3}. It has no lower bound on point degrees. No code is
+      shared with this repository.
+
+status:
+  scope: >-
+    Formalizes, with the hypotheses of formal-conjectures' Erdős Problem 734
+    statement, that for every C > 0 and ε > 0, for all large n, every
+    non-trivial pairwise balanced design on n points in which every block
+    size occurs at most C√n times has every block of size at most
+    ((3/2)(C/3)^{1/3} + ε)√n and every point on at least ((3/C)^{1/3} − ε)√n
+    blocks. The finite inequalities behind the proof are lemmas of the
+    development (key1, key2) but are not separate Comparator statements. The
+    open question of Erdős Problem 734 is not addressed, and the sharpness of
+    the constants is not addressed.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: agent
+      models: ["Claude Fable 5.2"]
+      framework: "Claude Code"
+      tool_setup: >-
+        One of five agents in a research swarm on Erdős Problem 734 (about one
+        hour, 2026-12-15). It derived the two bounds informally, with finite
+        forms, and checked the finite forms numerically. It wrote no Lean.
+      cost:
+        wall_time: "about 1 hour, shared with other results of the same agent"
+        spend_usd: "subscription-based (Claude Max), not tracked per run"
+        hardware: "local machine"
+      prompting_notes: >-
+        The agent received a one-page brief on the problem and was asked to
+        work on the impossibility direction (prove that the multiplicity must
+        grow faster than √n, or find stronger necessary conditions).
+    - method: agent
+      models: ["Claude Fable 5.2"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Wrote the Lean proof in one blind session of about 20 minutes with 2
+        compile cycles: 466 lines in one file. It found its own local
+        inequality instead of the swarm's route. It used a research harness
+        with a locked statement, kernel-checked verification and standard
+        axioms only.
+      cost:
+        wall_time: "about 20 minutes"
+        spend_usd: "subscription-based (Claude Max), not tracked per run"
+        hardware: "local machine"
+      prompting_notes: >-
+        Blind attempt: the session received the locked statement only, in a
+        separate working copy without the swarm's notes, the literature notes
+        and the write-ups, and no proof sketch.
+    - method: agent
+      models: ["Claude Opus 5.5"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Orchestration of the swarm, drafting of the formal statement from the
+        swarm's claims, literature searches, documentation, and the port of
+        the proof to this Palomar layout (module system, Lean v4.35.0,
+        Mathlib-only Challenge).
+      cost:
+        wall_time: "not fully tracked"
+        spend_usd: "subscription-based (Claude Max), not tracked per run"
+        hardware: "local machine"
+      prompting_notes: "n/a"
+  spend_usd: "subscription-based (Claude Max), not tracked per run"
+  notes: >-
+    No human wrote the mathematics or the Lean proof. The human chose the
+    problem, started the swarm, and approved the formal statement before any
+    proving, after seeing it with an English paraphrase and its edge cases. AI
+    agents derived the bounds and wrote the proof, and the Lean kernel checked
+    it. The tools used are Lean 4 and Mathlib, Claude Code, and the harness
+    described above.
+
+fidelity:
+  divergences: >-
+    None known. The statement is asymptotic: it fixes C and ε and holds for
+    all large n, with the threshold depending on C and ε, exactly as
+    formal-conjectures quantifies Erdős Problem 734. A design is
+    Finset.IsPairwiseBalancedDesign on Fin n (every block has at least two
+    points, every 2-set lies in exactly one block) with no block of size n.
+    The degree of a point x is the number of blocks containing x. Cube roots
+    are real powers x ^ (1/3) of positive reals. For C < 3 the hypotheses
+    cannot hold for large n, by the known (3 − o(1))√n lower bound, so the
+    theorem is then vacuous. The proof does not use that bound.
+
+review:
+  status: "unchecked"
+  reviewers:
+    - "none"
+  notes: >-
+    No human has reviewed the proof or the informal argument. Correctness
+    rests on the Lean kernel and the independent kernels run by Comparator.
+    The formal statement was approved by the human maintainer before proving,
+    after its paraphrase and edge cases were shown. Its hypotheses are those
+    of google-deepmind/formal-conjectures' Erdos734.erdos_734. A sanity check
+    in the original development confirms that the constants are 3/2 and 1 at
+    C = 3.
+
+alignment:
+  namespace: "Erdos734PurdyNecessary"
+  statements:
+    - source: "Necessary conditions for Erdős–Purdy designs (first presented here)"
+      lean: "Erdos734PurdyNecessary.erdos_734_variants_necessary_conditions"
+      module: "Challenge"
+      status: "proved"
+      note: >-
+        For every C : ℝ with 0 < C and every ε : ℝ with 0 < ε, for all large
+        n, every H : Finset (Finset (Fin n)) with H.IsPairwiseBalancedDesign,
+        all blocks of size less than n, and at most C * √n blocks of each
+        size satisfies: every block e has e.card ≤ (3/2 · (C/3)^{1/3} + ε)√n,
+        and every point x lies in at least ((3/C)^{1/3} − ε)√n blocks.
+
+acknowledgements: >-
+  Mathlib. The definition Finset.IsPairwiseBalancedDesign and the hypotheses
+  of the statement are from google-deepmind/formal-conjectures (Apache-2.0,
+  copyright The Formal Conjectures Authors). The problem and its literature
+  are summarized at erdosproblems.com/734.

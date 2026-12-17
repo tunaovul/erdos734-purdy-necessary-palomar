@@ -112,7 +112,7 @@ Zenodo preprints read in full, Palomar, Left to Solve, erdosproblems.com) gave t
   from two inequalities in A. Agustin's preprint
   ([doi:10.5281/zenodo.25118116](https://doi.org/10.5281/zenodo.25118116), 2026-12-12, §2–3),
   which uses them for a different purpose. Credit for the constant belongs there. What this
-  repository adds for part (1) is a short self-contained proof and its first Lean verification.
+  repository adds for part (1) is a short self-contained proof and, as far as we know, its first Lean verification.
 - **Part (2), the pointwise degree bound $((3/C)^{1/3} - \varepsilon)\sqrt n$ for every point**,
   was found nowhere. Part (1) together with the standard bound $r_x \ge (n-1)/(K-1)$ (K the largest
   block size, as in B. L. Koch's preprint,

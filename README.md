@@ -16,7 +16,7 @@ design on $n$ points in which every block size occurs at most $C\sqrt n$ times,
 1. every block has at most $\big(\tfrac32 (C/3)^{1/3} + \varepsilon\big)\sqrt n$ points, and
 2. every point lies on at least $\big((3/C)^{1/3} - \varepsilon\big)\sqrt n$ blocks.
 
-The first constant is about $1.040\, C^{1/3}$. At $C = 3$, the smallest value that the known
+The first constant is about $1.040\thinspace  C^{1/3}$. At $C = 3$, the smallest value that the known
 lower bound allows, the bounds are $\tfrac32\sqrt n$ and $\sqrt n$. `Challenge.lean` imports
 Mathlib only:
 
@@ -127,7 +127,7 @@ Other related public work:
   follows in a few lines from its `profiles.md`, which does not state it.
 - R. R. Kawane ([doi:10.5281/zenodo.25137750](https://doi.org/10.5281/zenodo.25137750), Lean code
   in [mrsoarer-rgb/erdos-734](https://github.com/mrsoarer-rgb/erdos-734)): a block bound of about
-  $(4C)^{1/3}\sqrt n \approx 1.587\, C^{1/3}\sqrt n$ and a degree upper bound.
+  $(4C)^{1/3}\sqrt n \approx 1.587\thinspace  C^{1/3}\sqrt n$ and a degree upper bound.
 - [BhavJain07/open-problems-results](https://github.com/BhavJain07/open-problems-results/blob/main/results/erdos-734/WRITEUP.md)
   (2026-12-03): a block bound $8C^{1/3}\sqrt n$, and degree at least the largest block size for
   points off a largest block, which implies a degree bound $\sqrt n/C$ for those points.

@@ -17,7 +17,8 @@ design on $n$ points in which every block size occurs at most $C\sqrt n$ times,
 2. every point lies on at least $\big((3/C)^{1/3} - \varepsilon\big)\sqrt n$ blocks.
 
 The first constant is about $1.040\thinspace  C^{1/3}$. At $C = 3$, the smallest value that the known
-lower bound allows, the bounds are $\tfrac32\sqrt n$ and $\sqrt n$. `Challenge.lean` imports
+lower bound allows, the leading constants are $\tfrac32$ and $1$: the bounds are $(\tfrac32 + \varepsilon)\sqrt n$ and
+$(1 - \varepsilon)\sqrt n$. `Challenge.lean` imports
 Mathlib only:
 
 ```lean
@@ -44,8 +45,9 @@ commit `54914c8e4fcb429392af49d784274db329ae9feb`: `Erdos734.erdos_734` in
 form. Cube roots are real powers of positive reals.
 
 For $C < 3$ the hypotheses cannot hold for large $n$, because some block size occurs at least
-$(3 - o(1))\sqrt n$ times, so the theorem is then vacuous. The proof does not use that bound. If
-the answer to #734 is negative, the theorem is vacuous for large $n$ for every $C$.
+$(3 - o(1))\sqrt n$ times, so the theorem is then vacuous. The proof does not use that bound. A negative
+answer to #734 would mean that, for each fixed $C$, qualifying designs fail to exist for arbitrarily
+large $n$. They could still exist for infinitely many $n$, and there the bounds apply.
 
 ## Layout
 
@@ -111,8 +113,10 @@ Zenodo preprints read in full, Palomar, Left to Solve, erdosproblems.com) gave t
 - **Part (1), the block constant $\tfrac32 (C/3)^{1/3}$**, is not stated anywhere, but it follows
   from two inequalities in A. Agustin's preprint
   ([doi:10.5281/zenodo.25118116](https://doi.org/10.5281/zenodo.25118116), 2026-12-12, §2–3),
-  which uses them for a different purpose. Credit for the constant belongs there. What this
-  repository adds for part (1) is a short self-contained proof and, as far as we know, its first Lean verification.
+  which uses them for a different purpose. Credit for the constant belongs there. What our work
+  adds for part (1) is a short self-contained proof; as far as we know, its first Lean verification is the
+  earlier repository [tunaovul/erdos734-purdy-necessary-lean](https://github.com/tunaovul/erdos734-purdy-necessary-lean),
+  and this entry is its Palomar port.
 - **Part (2), the pointwise degree bound $((3/C)^{1/3} - \varepsilon)\sqrt n$ for every point**,
   was found nowhere. Part (1) together with the standard bound $r_x \ge (n-1)/(K-1)$ (K the largest
   block size, as in B. L. Koch's preprint,
@@ -123,7 +127,7 @@ Other related public work:
 
 - [1337isnot1337/solved-conjectures#780](https://github.com/1337isnot1337/solved-conjectures/issues/780)
   (2026-11-26, unrefereed): some block size occurs at least $(3 - o(1))\sqrt n$ times, every block
-  has $O(\sqrt n)$ points, and degrees are $O(n^{3/4})$. At $C = 3$ the bound $\tfrac32\sqrt n$
+  has $O(\sqrt n)$ points, and degrees are $O(n^{3/4})$. At $C = 3$ the leading constant $\tfrac32$
   follows in a few lines from its `profiles.md`, which does not state it.
 - R. R. Kawane ([doi:10.5281/zenodo.25137750](https://doi.org/10.5281/zenodo.25137750), Lean code
   in [mrsoarer-rgb/erdos-734](https://github.com/mrsoarer-rgb/erdos-734)): a block bound of about

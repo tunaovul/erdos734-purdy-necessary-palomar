@@ -36,9 +36,11 @@ The question is open. This theorem says what any such design must look like:
   powers `x ^ ((1 : ℝ) / 3)` of positive reals.
 * For `C < 3` no such design exists for large `n` (the known lower bound `(3 - o(1)) √n` on the
   largest multiplicity), so the theorem then holds vacuously. The proof does not use that bound.
-  If the Erdős–Purdy problem has a negative answer, the theorem is vacuous for large `n` for every
-  `C`. It is a necessary-conditions theorem, not an existence claim. At `C = 3` the bounds are
-  `(3/2) √n` for block sizes and `√n` for point degrees.
+  A negative answer to the Erdős–Purdy problem would mean that, for each fixed `C`, qualifying
+  designs fail to exist for arbitrarily large `n`; they could still exist for infinitely many `n`,
+  and there the bounds apply. It is a necessary-conditions theorem, not an existence claim. At `C = 3` the leading
+  constants are `3/2` for block sizes and `1` for point degrees: the bounds are `(3/2 + ε) √n` and
+  `(1 − ε) √n`.
 * Written with `∀` and `→` in place of named binders, the type is the body of the proposition
   `Erdos734PurdyNecessary.statement` in `Erdos734PurdyNecessary/Statement.lean`, which the proof
   development proves.

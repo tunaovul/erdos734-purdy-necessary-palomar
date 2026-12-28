@@ -171,6 +171,14 @@ related_formalizations:
       Challenge.lean restates it in the same source form. Comparator checks
       that the copies are the same terms. The file states only the open
       question, with no variants.
+  - id: "https://github.com/tunaovul/erdos734-purdy-necessary-lean/tree/036e2c83ebaf5b8956ff26911e214ae052b4b93d"
+    relationship: builds-on
+    note: >-
+      This submission is a port of that earlier Lean development, at the
+      commit cited above, to the Palomar template: the same theorems and
+      proofs, moved to Lean v4.35.0 with a Mathlib-only Challenge, module
+      headers and Comparator checks. The earlier repository remains the
+      original development.
   - id: "https://github.com/mrsoarer-rgb/erdos-734"
     relationship: other
     note: >-
